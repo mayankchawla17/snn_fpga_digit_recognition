@@ -13,9 +13,9 @@ OV7670 --> capture --> 28x28 picture prep --> snn_bridge --> SNN core (784-64-10
 
 | Folder | What is in it |
 |---|---|
-| `snn/` | The spiking neural network: Python training (`snn/train/`), the Verilog SNN core (`snn/rtl/`) and the weights (`snn/weights/`) |
-| `camera/` | The OV7670 camera on its own: SCCB setup, capture, live preview over UART, `viewer.py` |
-| `integrated/` | Camera + SNN combined. Self-contained: everything needed to build `top_snn_cam` |
+| `standalone_snn/SNN/` | The spiking neural network on its own: training (`train_snn.py`), weight export (`quantize_export.py`), the Verilog core (`rtl/`), weights (`weights/`) and UART test scripts |
+| `camera_only/` | The OV7670 camera on its own: SCCB setup, capture, live preview over UART (Verilog in `camera_ov/camera_ov.srcs/sources_1/new/`), and the PC viewer `PART2/viewer.py` |
+| `integrated/` | Camera + SNN combined. Self-contained: everything needed to build `top_snn_cam` is in `integrated/rtl/` |
 
 ## The network
 
@@ -64,7 +64,7 @@ Camera 3V3 goes to pin 6 and GND to pin 5 (or 11) of a Pmod. Use 3.3 V only.
 
 - Use dark ink on white paper. Hold the digit about 15 to 25 cm from the lens, with the **whole digit inside the frame** and clear margins.
 - Keep all switches down. Hold the digit still for about a second.
-- Optional preview on the PC (2 Mbaud): `pip install pyserial numpy opencv-python`, then `python camera/viewer.py COM3`.
+- Optional preview on the PC (2 Mbaud): `pip install pyserial numpy opencv-python`, then `python camera_only/PART2/viewer.py COM3`.
   The second window, "What the SNN sees", shows the exact 28x28 picture that goes into the network.
 - LEDs: [3:0] digit, [4] camera ID ok, [5] camera configured, [6] raw VSYNC, [7] digit valid, [8] copying a picture, [15] SNN busy.
 
