@@ -1,0 +1,56 @@
+# Vivado generated output
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.gen/
+*.srcs/sim_1/
+*.jou
+*.log
+*.str
+*.xpr.bak
+.Xil/
+vivado*.backup.*
+webtalk*
+usage_statistics_webtalk.*
+hs_err_pid*
+
+# bitstreams: attach to a GitHub Release instead of committing them
+*.bit
+*.bin
+*.dcp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# datasets and big training output (do not commit MNIST itself)
+data/
+MNIST/
+*.idx3-ubyte
+*.idx1-ubyte
+*.npz
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# more Vivado project files (the project itself is rebuilt with create_project.tcl)
+*.xpr
+*.wdf
+*.wpc
+*.lpr
+*.backup.jou
+*.backup.log
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+*.gen/
