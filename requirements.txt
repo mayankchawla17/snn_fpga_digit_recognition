@@ -1,0 +1,6 @@
+# Python packages used by the scripts in this repository
+numpy
+torch
+torchvision        # MNIST dataset + weight export (quantize_export.py)
+pyserial           # talking to the Basys 3 over USB-UART (viewer, uart_test, draw_digit, ...)
+opencv-python      # live preview windows (viewer.py)

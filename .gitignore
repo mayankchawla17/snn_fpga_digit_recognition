@@ -54,3 +54,5 @@ Thumbs.db
 *.sim/
 *.ip_user_files/
 *.gen/
+
+desktop.ini
